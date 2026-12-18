@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lynwood Avenue | Bus departures</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff;color:#111;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+.shell{width:min(100%,1440px);margin:auto;padding:clamp(12px,2vw,26px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:3px solid #111;padding-bottom:14px}
+h1{font-size:clamp(1.65rem,3vw,2.75rem);line-height:1.05;letter-spacing:-.04em;margin:0}
+.subtitle{margin:6px 0 0;font-size:clamp(.85rem,1.3vw,1.1rem)}
+.clock{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.1}
+#time{font-size:clamp(1.7rem,4vw,3rem);font-weight:750;letter-spacing:-.045em}
+#date{font-size:.83rem;margin-top:4px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:13px 0;flex-wrap:wrap}
+.status{font-size:.85rem;font-weight:600}
+button{font:inherit;font-weight:700;color:#111;background:#fff;border:2px solid #111;border-radius:4px;padding:8px 13px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #444;outline-offset:3px}
+button:hover{background:#eee}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.board{border:2px solid #111;min-width:0;overflow:hidden;border-radius:4px}
+.board-header{background:#111;color:#fff;padding:14px 16px}
+.direction{font-size:.8rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase}
+h2{font-size:clamp(1.3rem,2.25vw,2rem);line-height:1.1;margin:5px 0}
+.stop{font-size:.82rem;line-height:1.4}
+iframe{display:block;width:100%;height:min(840px,max(400px,calc(100dvh - 245px)));min-height:400px;border:0;background:#fff}
+.board-link{display:block;border-top:1px solid #111;padding:10px 13px;font-size:.81rem;text-align:center;font-weight:650}
+a{color:inherit;text-underline-offset:3px}
+.notice{margin:12px 0 0;padding:10px 12px;border:1px solid #555;font-size:.83rem;line-height:1.45}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-size:.79rem;line-height:1.4}
+#fullscreen-status:empty{display:none}
+@media(max-width:700px){.boards{grid-template-columns:1fr}iframe{height:700px}header{gap:7px}.shell{padding:10px}}
+@media(max-width:400px){header{align-items:flex-start;flex-direction:column}.clock{text-align:left}}
+@media print{button{display:none}.shell{padding:0}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+  <div><h1>Lynwood Avenue</h1><p class="subtitle">Luton · Bus departures</p></div>
+  <div class="clock" aria-label="United Kingdom local time"><div id="time">--:--:--</div><div id="date">UK time</div></div>
+</header>
+<div class="toolbar">
+  <div class="status">Bus data: automatic 30-second refresh · Clock: 10 seconds</div>
+  <button type="button" id="fullscreen">Full screen</button>
+  <span id="fullscreen-status" role="status"></span>
+</div>
+<div class="boards">
+  <section class="board" aria-labelledby="south-title">
+    <div class="board-header"><div class="direction">↓ Southbound</div><h2 id="south-title">Towards Luton Town Centre</h2><div class="stop">Opposite Lynwood Avenue · ATCO 02901381</div></div>
+    <iframe title="Southbound departure widget for stop 02901381" src="https://busdeparture.co.uk/embed/stop/02901381?theme=light&amp;rows=12&amp;title=Southbound&amp;clock=0" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <a class="board-link" href="https://busdeparture.co.uk/stop?atco=02901381&amp;name=Lynwood+Avenue&amp;lat=51.89895&amp;lon=-0.3997" target="_blank" rel="noopener noreferrer">Open original southbound departures ↗</a>
+  </section>
+  <section class="board" aria-labelledby="north-title">
+    <div class="board-header"><div class="direction">↑ Northbound</div><h2 id="north-title">Towards Stopsley</h2><div class="stop">Outside Lynwood Avenue · ATCO 02901382</div></div>
+    <iframe title="Northbound departure widget for stop 02901382" src="https://busdeparture.co.uk/embed/stop/02901382?theme=light&amp;rows=12&amp;title=Northbound&amp;clock=0" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <a class="board-link" href="https://busdeparture.co.uk/stop?atco=02901382&amp;name=Lynwood+Avenue&amp;lat=51.89859&amp;lon=-0.39983" target="_blank" rel="noopener noreferrer">Open original northbound departures ↗</a>
+  </section>
+</div>
+<aside class="notice"><strong>Data warning:</strong> During testing on 18 December 2026, LiveDepartures returned identical lists for both stop codes, even on its original stop pages. The direction labels above follow the requested stop codes; check the destination and original source before travelling. Live times are available where supported; other times are scheduled. If a widget is blank or incomplete, use its original departure link. Scroll inside a board to see more rows.</aside>
+<footer><span>Up to 12 upcoming departures per stop; no route filter.</span><a href="https://busdeparture.co.uk/embed" target="_blank" rel="noopener noreferrer">Live times by LiveDepartures</a></footer>
+</main>
+<script>
+"use strict";
+const time = document.getElementById("time");
+const date = document.getElementById("date");
+const timeFormat = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const dateFormat = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"short",day:"numeric",month:"short",year:"numeric"});
+function updateClock(){
+  const now = new Date(), t = timeFormat.format(now), d = dateFormat.format(now);
+  if(time.textContent!==t)time.textContent=t;
+  if(date.textContent!==d)date.textContent=d;
+}
+updateClock();
+setInterval(updateClock,10000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateClock()});
+// The official widgets refresh internally every 30 seconds; do not reload them.
+const full=document.getElementById("fullscreen");
+const message=document.getElementById("fullscreen-status");
+function syncFullScreen(){
+  full.textContent=document.fullscreenElement?"Exit full screen":"Full screen";
+  full.setAttribute("aria-pressed",String(Boolean(document.fullscreenElement)));
+}
+full.addEventListener("click",async()=>{
+  message.textContent="";
+  try {
+    if(document.fullscreenElement){await document.exitFullscreen();}
+    else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}
+    else {message.textContent="Full-screen API unavailable. Use your browser's full-screen or kiosk option.";}
+  }catch{message.textContent="Full screen is unavailable here. Try your browser's full-screen option.";}
+  syncFullScreen();
+});
+document.addEventListener("fullscreenchange",syncFullScreen);
+syncFullScreen();
+</script>
+</body>
+</html>
